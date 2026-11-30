@@ -1783,3 +1783,44 @@ video.video-hero-bg {
 
 
 
+/* Mobile responsive fixes */
+@media (max-width: 767px) {
+  /* Hide large decorative elements to prevent overflow */
+  .papier,
+  .chewing-gum,
+  .bonbon,
+  .coeur,
+  .etoile,
+  .n-cursor,
+  .t-cursor,
+  .h-cursor,
+  .apos-cursor,
+  .coeur-copy,
+  .bonbon-copy,
+  .i-cursor,
+  .finaltext,
+  .img-glitch-w,
+  .merguez,
+  .ballon {
+    display: none !important;
+  }
+  /* Ensure video hero scales */
+  .video-hero-bg {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: cover !important;
+  }
+}
+@media (max-width: 479px) {
+  /* Additional hides for very small screens */
+  .some-other-large-element {
+    display: none !important;
+  }
+}
+/* Fine‑tune root font size for small devices */
+@media (max-width: 414px) {
+  html {font-size: 14px;}
+}
+@media (max-width: 320px) {
+  html {font-size: 12px;}
+}
