@@ -357,8 +357,9 @@ export function initHeroEffects() {
 
   // ================= 6. SCROLL PARALLAX DISPERSION =================
   if (letters.length) {
+    const isMobile = window.innerWidth <= 767;
     gsap.to(letters, {
-      y: (i) => -60 - (i % 2) * 30,
+      y: (i) => (isMobile ? -18 : -60) - (i % 2) * (isMobile ? 8 : 30),
       stagger: 0.02,
       ease: 'none',
       scrollTrigger: {

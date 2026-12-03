@@ -13,10 +13,20 @@ export function initInteractiveShowreel() {
   if (!container) return;
 
   // ================= 1. CANVAS PARTICLE & WAVE ANIMATION =================
+  let resizeShowreelCanvas = () => {};
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = canvas.offsetWidth);
     let height = (canvas.height = canvas.offsetHeight);
+
+    resizeShowreelCanvas = () => {
+      const nextW = canvas.offsetWidth;
+      const nextH = canvas.offsetHeight;
+      if (nextW > 0 && nextH > 0) {
+        width = canvas.width = nextW;
+        height = canvas.height = nextH;
+      }
+    };
 
     let particles = [];
     const particleCount = Math.min(45, Math.floor(width / 25));
@@ -128,10 +138,11 @@ export function initInteractiveShowreel() {
 
     renderCanvas();
 
-    window.addEventListener('resize', () => {
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    });
+    window.addEventListener('resize', resizeShowreelCanvas);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => resizeShowreelCanvas());
+      ro.observe(container);
+    }
   }
 
   // ================= 2. TAB CONTROLS & AUTO-ROTATION =================
@@ -163,6 +174,7 @@ export function initInteractiveShowreel() {
 
     currentIdx = newIdx;
     timerStart = Date.now();
+    requestAnimationFrame(() => resizeShowreelCanvas());
   }
 
   tabBtns.forEach((btn, idx) => {

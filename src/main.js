@@ -95,5 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initLoader(() => {
     playEntrance();
     initStudioAnimations();
+    ScrollTrigger.refresh();
   });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }
+  window.addEventListener('resize', () => ScrollTrigger.refresh(), { passive: true });
 });

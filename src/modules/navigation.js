@@ -10,40 +10,61 @@ export function initNavigation() {
 
   let isMenuOpen = false;
 
+  function setMenuScrollLock(locked) {
+    if (window.lenis) {
+      if (locked) window.lenis.stop();
+      else window.lenis.start();
+    }
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+  }
+
   if (menuToggle && menuOverlay) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+
     menuToggle.addEventListener('click', () => {
       isMenuOpen = !isMenuOpen;
+      menuToggle.setAttribute('aria-expanded', String(isMenuOpen));
 
       if (isMenuOpen) {
         if (menuBtnText) menuBtnText.textContent = 'close';
+        setMenuScrollLock(true);
+        gsap.killTweensOf([menuOverlay, menuLinks]);
         gsap.set(menuOverlay, { display: 'flex' });
         gsap.to(menuOverlay, {
           opacity: 1,
-          duration: 0.5,
+          duration: 0.45,
           ease: 'power3.out'
         });
 
         gsap.fromTo(menuLinks,
-          { y: 50, opacity: 0 },
+          { y: 40, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.08,
-            duration: 0.6,
+            stagger: 0.07,
+            duration: 0.55,
             ease: 'power3.out',
-            delay: 0.1
+            delay: 0.08
           }
         );
       } else {
         if (menuBtnText) menuBtnText.textContent = 'menu';
+        setMenuScrollLock(false);
+        gsap.killTweensOf([menuOverlay, menuLinks]);
         gsap.to(menuOverlay, {
           opacity: 0,
-          duration: 0.4,
+          duration: 0.35,
           ease: 'power3.in',
           onComplete: () => {
-            gsap.set(menuOverlay, { display: 'none' });
+            if (!isMenuOpen) gsap.set(menuOverlay, { display: 'none' });
           }
         });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isMenuOpen) {
+        menuToggle.click();
       }
     });
   }

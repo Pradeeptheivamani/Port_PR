@@ -342,7 +342,7 @@ export function initFooterAnimations() {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: '.footer-svg-w',
-        start: 'top 90%',
+        start: 'top 95%',
         toggleActions: 'play none none none'
       }
     });
@@ -380,7 +380,7 @@ export function initFooterAnimations() {
       ease: 'power2.out',
       scrollTrigger: {
         trigger: bottomBar,
-        start: 'top 96%',
+        start: 'top 98%',
         toggleActions: 'play none none none'
       }
     });
